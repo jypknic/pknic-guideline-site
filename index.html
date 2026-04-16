@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pknic Mentoring Guideline</title>
+<style>
+  :root {
+    --navy: #1E2761;
+    --navy-dark: #141B47;
+    --navy-soft: #2A3A8C;
+    --ice: #CADCFC;
+    --ice-light: #EAF1FE;
+    --gold: #E9B44C;
+    --coral: #F96167;
+    --coral-bg: #FDECEC;
+    --text: #1F2937;
+    --muted: #6B7280;
+    --white: #FFFFFF;
+    --radius: 14px;
+    --shadow: 0 4px 20px rgba(20, 27, 71, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", Roboto, sans-serif;
+    color: var(--text);
+    background: #F7F8FC;
+    line-height: 1.55;
+  }
+
+  /* ---------- Header ---------- */
+  header.topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--navy);
+    color: var(--white);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  }
+  .topbar-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px; gap: 16px; flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; letter-spacing: 2px; font-size: 14px;
+  }
+  .brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+  .toggles { display: flex; gap: 10px; flex-wrap: wrap; }
+  .toggle-group {
+    display: inline-flex; background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; padding: 4px;
+  }
+  .toggle-group button {
+    appearance: none; border: 0; background: transparent; color: var(--ice);
+    padding: 7px 16px; font-size: 13px; font-weight: 600; border-radius: 999px;
+    cursor: pointer; transition: all 0.15s ease; letter-spacing: 0.3px;
+  }
+  .toggle-group button:hover { color: var(--white); }
+  .toggle-group button.active {
+    background: var(--gold); color: var(--navy-dark);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+    color: var(--white);
+    padding: 56px 24px 72px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before, .hero::after {
+    content: ""; position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero::before { width: 320px; height: 320px; top: -120px; right: -80px; }
+  .hero::after { width: 200px; height: 200px; bottom: -80px; left: 10%; background: rgba(233,180,76,0.08); }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+  .kicker { color: var(--gold); font-weight: 700; letter-spacing: 4px; font-size: 12px; text-transform: uppercase; }
+  h1.hero-title { font-size: clamp(32px, 5vw, 52px); margin: 10px 0 14px; font-weight: 800; line-height: 1.1; }
+  .hero-sub { font-size: clamp(16px, 2vw, 20px); color: var(--ice); font-style: italic; max-width: 700px; }
+  .hero-bar { width: 64px; height: 4px; background: var(--gold); margin-top: 28px; border-radius: 2px; }
+
+  /* ---------- Main layout ---------- */
+  main { max-width: 1100px; margin: -40px auto 0; padding: 0 24px 80px; position: relative; z-index: 1; }
+  section.card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 36px 40px; margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  section.card h2 {
+    color: var(--navy); margin: 0 0 6px; font-size: 26px; font-weight: 800;
+    display: flex; align-items: baseline; gap: 14px;
+  }
+  section.card h2 .num {
+    font-size: 14px; color: var(--gold); font-weight: 700; letter-spacing: 3px;
+  }
+  section.card .lede {
+    color: var(--muted); font-style: italic; margin: 0 0 24px; font-size: 15px;
+  }
+
+  /* grids */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 720px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    section.card { padding: 28px 22px; }
+  }
+
+  /* Reduce orphaned words across all breakpoints (all views/languages) */
+  .hero-title,
+  .hero-sub,
+  section.card h2,
+  section.card .lede,
+  .fcard h3,
+  .fcard p,
+  .trust-pull .q,
+  .trust-list li,
+  .session-head .bar,
+  .session-head .body,
+  .qblock h3,
+  .qblock .goal,
+  .qlist .qtext,
+  .fsteps h4,
+  .fsteps p,
+  .rfcard .head,
+  .rfcard .body,
+  .script .label,
+  .script .quote,
+  .closing h2,
+  .closing p {
+    text-wrap: balance;
+  }
+
+  /* Korean: avoid awkward word splitting across all breakpoints */
+  html:lang(ko) .hero-title,
+  html:lang(ko) .hero-sub,
+  html:lang(ko) section.card h2,
+  html:lang(ko) section.card .lede,
+  html:lang(ko) .fcard h3,
+  html:lang(ko) .fcard p,
+  html:lang(ko) .trust-pull .q,
+  html:lang(ko) .trust-list li,
+  html:lang(ko) .session-head .bar,
+  html:lang(ko) .session-head .body,
+  html:lang(ko) .qblock h3,
+  html:lang(ko) .qblock .goal,
+  html:lang(ko) .qlist .qtext,
+  html:lang(ko) .fsteps h4,
+  html:lang(ko) .fsteps p,
+  html:lang(ko) .rfcard .head,
+  html:lang(ko) .rfcard .body,
+  html:lang(ko) .script .label,
+  html:lang(ko) .script .quote,
+  html:lang(ko) .closing h2,
+  html:lang(ko) .closing p {
+    word-break: keep-all;
+    line-break: strict;
+  }
+
+  /* foundation cards */
+  .fcard {
+    border: 1.5px solid var(--ice); border-radius: 10px;
+    padding: 18px 20px; position: relative; background: var(--white);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .fcard:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(30,39,97,0.08); }
+  .fcard::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--navy); border-radius: 10px 0 0 10px;
+  }
+  .fcard h3 { color: var(--navy); margin: 0 0 8px; font-size: 16px; }
+  .fcard p { margin: 0; color: var(--text); font-size: 14px; }
+
+  /* trust list */
+  .trust-wrap { display: grid; grid-template-columns: 280px 1fr; gap: 28px; align-items: stretch; }
+  @media (max-width: 720px) { .trust-wrap { grid-template-columns: 1fr; } }
+  .trust-pull {
+    background: var(--navy); color: var(--white); border-radius: 12px;
+    padding: 32px 24px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    text-align: center;
+  }
+  .trust-pull .tag { color: var(--gold); font-size: 12px; letter-spacing: 4px; font-weight: 700; margin-bottom: 14px; text-align: left; }
+  .trust-pull .q { font-size: 26px; font-weight: 800; line-height: 1.25; text-align: left; }
+  .trust-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .trust-list li {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--ice-light); padding: 14px 18px; border-radius: 10px;
+  }
+  .trust-list .bullet {
+    min-width: 32px; height: 32px; border-radius: 50%; background: var(--white);
+    border: 2px solid var(--navy); color: var(--navy); font-weight: 800;
+    display: flex; align-items: center; justify-content: center; font-size: 13px;
+  }
+
+  /* session cards */
+  .session-head {
+    border-radius: 12px; overflow: hidden;
+    box-shadow: 0 4px 12px rgba(30,39,97,0.06);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .session-head .bar {
+    flex-shrink: 0;
+    padding: 14px 18px; color: var(--white);
+    font-weight: 700;
+  }
+  .session-head .bar .tag { font-size: 11px; letter-spacing: 3px; color: var(--gold); display: block; }
+  .session-head:nth-child(1) .bar { background: var(--navy); }
+  .session-head:nth-child(2) .bar { background: var(--navy-soft); }
+  .session-head:nth-child(3) .bar { background: var(--gold); color: var(--navy-dark); }
+  .session-head:nth-child(3) .bar .tag { color: var(--navy); }
+  .session-head .body {
+    flex: 1 1 auto;
+    padding: 18px; background: var(--white); border: 1.5px solid var(--ice); border-top: 0;
+    border-radius: 0 0 12px 12px; color: var(--text); font-size: 14px; min-height: 110px;
+  }
+
+  /* question blocks */
+  .qblock { margin-top: 26px; }
+  .qblock h3 {
+    color: var(--navy); margin: 0 0 6px; font-size: 18px;
+    display: inline-block; border-bottom: 3px solid var(--gold); padding-bottom: 4px;
+  }
+  .qblock .goal {
+    background: var(--ice-light); border-left: 4px solid var(--gold);
+    padding: 12px 16px; border-radius: 6px; color: var(--navy); font-weight: 600; font-size: 14px;
+    margin: 14px 0 18px;
+  }
+  .qlist { list-style: disc; padding-left: 26px; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .qlist li { display: list-item; line-height: 1.62; }
+  .qlist .qnum {
+    flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%;
+    background: #7B92D8; color: var(--white); font-size: 11px; font-weight: 700;
+    display: none;
+  }
+  .qlist li::marker { color: #9fb2e6; }
+  .qlist .qtext { font-size: 15px; }
+
+  /* feedback steps */
+  .fsteps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .fsteps li {
+    display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: flex-start;
+    padding: 14px 16px; background: var(--ice-light); border-radius: 10px;
+  }
+  .fsteps .fnum {
+    width: 44px; height: 44px; border-radius: 50%; background: var(--navy);
+    color: var(--gold); font-weight: 800; display: flex; align-items: center; justify-content: center;
+  }
+  .fsteps h4 { margin: 0 0 4px; color: var(--navy); font-size: 16px; }
+  .fsteps p { margin: 0; font-size: 14px; }
+
+  /* red flags */
+  .alert-strip {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--coral-bg); border: 1px solid var(--coral);
+    border-left: 6px solid var(--coral);
+    padding: 14px 18px; border-radius: 8px; margin-bottom: 22px;
+  }
+  .alert-strip .mark {
+    width: 32px; height: 32px; border-radius: 50%; background: var(--coral);
+    color: var(--white); font-weight: 800; display: flex; align-items: center; justify-content: center;
+    flex: 0 0 auto;
+  }
+  .alert-strip p { margin: 0; font-size: 14px; color: var(--text); }
+
+  .rfcard {
+    background: var(--white); border: 1.5px solid var(--coral); border-radius: 10px;
+    overflow: hidden;
+  }
+  .rfcard .head {
+    background: var(--coral); color: var(--white);
+    padding: 10px 14px; font-weight: 700; font-size: 14px;
+    min-height: 63px;
+    display: flex;
+    align-items: center;
+  }
+  .rfcard .body { padding: 14px; font-size: 13.5px; }
+
+  .scripts { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+  .script {
+    display: grid; grid-template-columns: 200px 1fr; gap: 2px;
+    border-radius: 8px; overflow: hidden;
+  }
+  @media (max-width: 720px) { .script { grid-template-columns: 1fr; } }
+  .script .label {
+    background: var(--navy); color: var(--white); padding: 12px 14px;
+    font-weight: 700; font-size: 13px; display: flex; align-items: center;
+  }
+  .script .quote {
+    background: var(--ice-light); padding: 12px 16px; font-style: italic;
+    font-size: 14px; color: var(--text); display: flex; align-items: center;
+  }
+
+  /* closing */
+  .closing {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    color: var(--white); border-radius: var(--radius);
+    padding: 48px 40px; text-align: center; margin-top: 10px;
+  }
+  .closing h2 { color: var(--white); font-size: 32px; margin: 0 0 12px; }
+  .closing p { color: var(--ice); margin: 0 0 10px; }
+  .closing .badge { color: var(--gold); letter-spacing: 2px; font-size: 12px; font-weight: 700; margin-top: 20px; }
+
+  /* view toggling */
+  [data-view] { display: none; }
+  [data-view].active { display: block; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="dot"></span> PKNIC · MENTORING PLATFORM</div>
+    <div class="toggles">
+      <div class="toggle-group" role="tablist" aria-label="Role">
+        <button data-role="mentor" class="active">Mentor</button>
+        <button data-role="mentee">Mentee</button>
+      </div>
+      <div class="toggle-group" role="tablist" aria-label="Language">
+        <button data-lang="en" class="active">EN</button>
+        <button data-lang="ko">한국어</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= MENTOR · EN ================= -->
+<div data-view="mentor-en" class="active">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="kicker">For Mentors</div>
+      <h1 class="hero-title">Mentor Guideline</h1>
+      <p class="hero-sub">A playbook for meaningful mentorship.</p>
+      <div class="hero-bar"></div>
+    </div>
+  </div>
+  <main>
+    <section class="card">
+      <h2><span class="num">01</span>Getting Started: Create a Safe Space</h2>
+      <p class="lede">The first session isn't about giving answers. It's about creating <b>psychological safety</b>, the space where your mentee can be honest and your guidance can actually&nbsp;land.</p>
+      <div class="grid-2">
+        <div class="fcard"><h3>Welcome & Self-Introduction</h3><p>Share your career path honestly, including failures and pivots. You're not the "perfect expert"; you're someone who walked the road a little&nbsp;earlier.</p></div>
+        <div class="fcard"><h3>Align Expectations</h3><p>Ask what your mentee hopes to get out of the program, what worries them, and how they prefer feedback (direct vs.&nbsp;soft).</p></div>
+        <div class="fcard"><h3>Confidentiality</h3><p>Make clear that personal stories shared in sessions stay between the two of&nbsp;you.</p></div>
+        <div class="fcard"><h3>Mentee-Led Agenda</h3><p>The mentee sets the goals and the pace. Your role is to illuminate the path with questions and&nbsp;experience.</p></div>
+      </div>
+
+      <div class="trust-wrap" style="margin-top: 30px;">
+        <div class="trust-pull">
+          <div class="tag">TRUST MODEL</div>
+          <div class="q">Trust is the engine of mentorship.</div>
+        </div>
+        <ul class="trust-list">
+          <li><span class="bullet">T</span><span><b>Together</b>: Stand beside them, not above. A mentee who feels like a partner opens up; one who feels evaluated shuts&nbsp;down.</span></li>
+          <li><span class="bullet">R</span><span><b>Respect</b>: Their perspective matters regardless of age or rank. Listen as if what they know is different, not&nbsp;less.</span></li>
+          <li><span class="bullet">U</span><span><b>Understanding</b>: Before you judge, ask why. Replace "That's wrong" with "What led you&nbsp;there?"</span></li>
+          <li><span class="bullet">S</span><span><b>Success</b>: Signal belief in their ability. Positive expectation is a real predictor of&nbsp;outcome.</span></li>
+          <li><span class="bullet">T</span><span><b>Talk</b>: Open a two-way dialogue, not one-way advice. Honor the clock. It's the first test of&nbsp;trust.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">02</span>Three Session Topics & Questions</h2>
+      <p class="lede">These are suggested themes. Adapt them freely to your mentee's situation.</p>
+      <div class="grid-3">
+        <div class="session-head"><div class="bar"><span class="tag">SESSION 1</span>Getting to Know Each Other · Intake</div><div class="body">Understand the mentee's background, goals, and starting point; set direction&nbsp;together.</div></div>
+        <div class="session-head"><div class="bar"><span class="tag">SESSION 2</span>Mock Interview · Portfolio Review</div><div class="body">Pressure-test the mentee's materials and surface concrete&nbsp;improvements.</div></div>
+        <div class="session-head"><div class="bar"><span class="tag">SESSION 3</span>Action-Item Review · Next Steps</div><div class="body">Reflect on progress and equip the mentee to continue&nbsp;independently.</div></div>
+      </div>
+
+      <div class="qblock">
+        <h3>Session 1: Recommended Questions</h3>
+        <div class="goal">Goal: Understand the mentee's background, current situation, and align on the direction of the mentorship.</div>
+        <ul class="qlist">
+          <li><span class="qnum">Q1</span><span class="qtext">Could you briefly walk me through your career journey so far?</span></li>
+          <li><span class="qnum">Q2</span><span class="qtext">What feels most challenging or intimidating about preparing for jobs in the U.S. or Canada?</span></li>
+          <li><span class="qnum">Q3</span><span class="qtext">When this mentorship ends in three months, what would make you feel that it was successful?</span></li>
+          <li><span class="qnum">Q4</span><span class="qtext">Looking at your current materials such as your resume, portfolio, English, or interview readiness, where do you see your strengths and areas to improve?</span></li>
+          <li><span class="qnum">Q5</span><span class="qtext">What is one small and realistic action you could try before our next session?</span></li>
+        </ul>
+      </div>
+
+      <div class="qblock">
+        <h3>Session 2: Recommended Questions</h3>
+        <div class="goal">Goal: Review practical preparation, identify specific improvement areas, and turn feedback into action.</div>
+        <ul class="qlist">
+          <li><span class="qnum">Q1</span><span class="qtext">Which project in your resume or portfolio do you feel most confident about, and why?</span></li>
+          <li><span class="qnum">Q2</span><span class="qtext">As we review the job description together, what experiences or keywords seem missing or underrepresented?</span></li>
+          <li><span class="qnum">Q3</span><span class="qtext">If you had one minute, how would you introduce your top three strengths?</span></li>
+          <li><span class="qnum">Q4</span><span class="qtext">Was there a recent technical or behavioral interview question that you found especially difficult to answer? What made it difficult?</span></li>
+          <li><span class="qnum">Q5</span><span class="qtext">Of today's feedback, what is the one thing you can apply right away?</span></li>
+        </ul>
+      </div>
+
+      <div class="qblock">
+        <h3>Session 3: Recommended Questions</h3>
+        <div class="goal">Goal: Reflect on progress so far and help the mentee keep moving forward independently after the mentorship ends.</div>
+        <ul class="qlist">
+          <li><span class="qnum">Q1</span><span class="qtext">Since our last session, what action or change has been most effective for you?</span></li>
+          <li><span class="qnum">Q2</span><span class="qtext">What felt different from your expectations, or where did you get stuck?</span></li>
+          <li><span class="qnum">Q3</span><span class="qtext">Over the next three months, what metric or signal could help you track your own progress?</span></li>
+          <li><span class="qnum">Q4</span><span class="qtext">Are there any people, communities, or resources I could recommend that would be especially helpful for your next step?</span></li>
+          <li><span class="qnum">Q5</span><span class="qtext">After this mentorship ends, what is one routine or habit you want to continue on your own?</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">03</span>How to Give Constructive Feedback</h2>
+      <p class="lede">Feedback isn't criticism. It's fuel for growth, and structure makes it easier to receive.</p>
+      <ul class="fsteps">
+        <li><div class="fnum">01</div><div><h4>Use SBI</h4><p>Situation → Behavior → Impact. Be specific: "In [situation], when you [behavior], it led to&nbsp;[impact]."</p></div></li>
+        <li><div class="fnum">02</div><div><h4>Ask First</h4><p>"Mind if I share one piece of feedback?" Asking permission dramatically raises&nbsp;receptivity.</p></div></li>
+        <li><div class="fnum">03</div><div><h4>Behavior, Not Person</h4><p>"You're underprepared" (✗) → "This answer would be stronger in STAR&nbsp;format" (✓).</p></div></li>
+        <li><div class="fnum">04</div><div><h4>Name Strengths Too</h4><p>Point out what worked, specifically. Don't mechanically sandwich it around a&nbsp;critique.</p></div></li>
+        <li><div class="fnum">05</div><div><h4>End with an Action</h4><p>Close every piece of feedback with one concrete thing they can try before the next&nbsp;session.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">04</span>Red Flags: Things to Avoid</h2>
+      <div class="alert-strip">
+        <div class="mark">!</div>
+        <p>These areas carry legal or ethical risk and are outside the mentor's scope. Redirect the mentee to a qualified professional.</p>
+      </div>
+      <div class="grid-3">
+        <div class="rfcard"><div class="head">Visa & Immigration Advice</div><div class="body">H-1B, OPT, and green card procedures are for immigration attorneys. You can share personal experience, but never give prescriptive&nbsp;advice.</div></div>
+        <div class="rfcard"><div class="head">Monetary Compensation · Side Deals</div><div class="body">No money, gifts, or consulting contracts outside the platform. Includes paying for referrals or recommendation&nbsp;letters.</div></div>
+        <div class="rfcard"><div class="head">Hiring Guarantees · Transactional Referrals</div><div class="body">Never promise "I'll get you in." Only refer someone you'd genuinely vouch for, and only when you feel no&nbsp;pressure.</div></div>
+        <div class="rfcard"><div class="head">Confidential or Company Info</div><div class="body">Don't share internal info from your employer, stories about other mentees, or non-public hiring&nbsp;details.</div></div>
+        <div class="rfcard"><div class="head">Boundary Violations</div><div class="body">Off-platform personal meetings, romantic/sexual remarks, or personal attacks. Report to the platform team&nbsp;immediately.</div></div>
+        <div class="rfcard"><div class="head">Medical · Mental Health · Legal</div><div class="body">You're not a therapist, doctor, or lawyer. If signals appear, point your mentee to qualified&nbsp;professionals.</div></div>
+      </div>
+
+      <h3 style="color: var(--navy); margin: 32px 0 6px; font-size: 18px;">What You Can Say</h3>
+      <p class="lede" style="margin-bottom: 10px;">Hold the line, stay warm. Sample responses for each scenario.</p>
+      <div class="scripts">
+        <div class="script"><div class="label">Visa / Immigration</div><div class="quote">"I went through it too, but for the real answer please talk to an immigration&nbsp;attorney."</div></div>
+        <div class="script"><div class="label">Money / Gifts</div><div class="quote">"The best thank-you is a review on the platform. That's more than&nbsp;enough."</div></div>
+        <div class="script"><div class="label">Hiring Guarantees</div><div class="quote">"I can refer you only within what I can honestly&nbsp;evaluate."</div></div>
+        <div class="script"><div class="label">Confidential Info</div><div class="quote">"I can't share that, but let me point you to the public&nbsp;version."</div></div>
+        <div class="script"><div class="label">Boundary Violations</div><div class="quote">Keep the relationship professional. If it feels off, report it to the platform team.</div></div>
+        <div class="script"><div class="label">Medical / Legal</div><div class="quote">"A specialist will be able to help you better than I can&nbsp;here."</div></div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <h2>Mentoring Is a Shared Craft</h2>
+      <p>Cheer on the small steps. Your hour can reshape someone's&nbsp;career.</p>
+      <p>Questions? Reach us in the Pknic Open KakaoTalk room.</p>
+      <div class="badge">💎 CONNECT WITH PROFESSIONALS FROM 🇺🇸 US AND 🇨🇦 CANADA</div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= MENTOR · KO ================= -->
+<div data-view="mentor-ko">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="kicker">멘토용</div>
+      <h1 class="hero-title">멘토&nbsp;가이드라인</h1>
+      <p class="hero-sub">의미 있는 멘토링을 위한&nbsp;안내서.</p>
+      <div class="hero-bar"></div>
+    </div>
+  </div>
+  <main>
+    <section class="card">
+      <h2><span class="num">01</span>멘토링의 시작: 안전한 공간 만들기</h2>
+      <p class="lede">멘토링은 정답을 알려주는 시간이 아닙니다. 멘티가 마음을 놓고 자신의 고민과 상황을 솔직하게 꺼낼 수 있도록, 심리적으로 안전한 분위기를 만드는 것이 먼저입니다.</p>
+      <div class="grid-2">
+        <div class="fcard"><h3>환영과 자기소개</h3><p>자신의 커리어 여정, 실패 경험, 그리고 지금의 역할까지 솔직하게 나눠주세요. 완벽한 멘토로 보이기보다, 먼저 비슷한 길을 걸어본 사람으로 다가가는 것이 더 중요합니다.</p></div>
+        <div class="fcard"><h3>기대치 맞추기</h3><p>멘티가 이 프로그램에서 얻고 싶은 것, 걱정되는 점, 그리고 편안하게 느끼는 대화 스타일이 무엇인지 함께 확인해 주세요. 예를 들어 직설적인 피드백을 원하는지, 조금 더 부드러운 방식이 좋은지 미리 맞춰보는 것이 좋습니다.</p></div>
+        <div class="fcard"><h3>비밀 유지 약속</h3><p>세션 안에서 나눈 개인적인 이야기와 고민은 외부에 공유되지 않는다는 점을 분명히 전달해 주세요. 이 한마디가 멘티에게 큰 안정감을 줄 수 있습니다.</p></div>
+        <div class="fcard"><h3>멘티의 주도권 존중</h3><p>목표를 정하고 멘토링 주제를 정하는 것은 멘티 역할입니다. 멘토는 방향을 강요하기보다, 질문과 경험을 통해 길을 비춰주는 역할을 맡습니다.</p></div>
+      </div>
+
+      <div class="trust-wrap" style="margin-top: 30px;">
+        <div class="trust-pull">
+          <div class="tag">TRUST</div>
+          <div class="q">신뢰와 함께하는<br>멘토링</div>
+        </div>
+        <ul class="trust-list">
+          <li><span class="bullet">T</span><span><b>Together</b>: 멘토링은 멘티를 평가하는 시간이 아닙니다. 멘티의 커리어 성장을 위하여 함께 나란히 서 있는 태도가 중요합니다.</span></li>
+          <li><span class="bullet">R</span><span><b>Respect</b>: 나이, 직급, 경험과 상관없이 멘티의 관점을 존중해 주세요. 덜 아는 것이 아니라, 다르게 알고 있을 수 있습니다.</span></li>
+          <li><span class="bullet">U</span><span><b>Understanding</b>: 판단보다 이해가 먼저입니다. "그건 틀렸어요"보다는 "왜 그렇게 생각했나요?"라고 묻는 태도가 더 깊은 대화를 만듭니다.</span></li>
+          <li><span class="bullet">S</span><span><b>Success</b>: 멘티가 해낼 수 있다는 믿음을 보여주세요. 긍정적인 기대는 실제 행동과 결과에도 영향을 줍니다.</span></li>
+          <li><span class="bullet">T</span><span><b>Talk</b>: 멘토링은 일방적인 조언이 아니라, 솔직한 양방향 대화여야 합니다. 그리고 약속한 시간을 지키는 작은 태도부터 신뢰는 시작됩니다.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">02</span>3회차 세션 주제와&nbsp;질문</h2>
+      <p class="lede">아래는 권장 구성이며, 멘티의 상황에 따라 자유롭게 조정할 수&nbsp;있습니다.</p>
+      <div class="grid-3">
+        <div class="session-head"><div class="bar"><span class="tag">SESSION 1</span>서로 알아가기 · 사전 과제&nbsp;점검</div><div class="body">멘티의 배경, 목표, 현재 위치를 파악하고 멘토링의 방향을 함께&nbsp;설정합니다.</div></div>
+        <div class="session-head"><div class="bar"><span class="tag">SESSION 2</span>모의면접 · 포트폴리오&nbsp;리뷰</div><div class="body">실전 준비를 점검하고 구체적인 개선 포인트를&nbsp;도출합니다.</div></div>
+        <div class="session-head"><div class="bar"><span class="tag">SESSION 3</span>액션아이템 검토 · 다음 스텝&nbsp;설계</div><div class="body">그동안의 진행을 돌아보고 멘토링 이후의 자립을&nbsp;돕습니다.</div></div>
+      </div>
+
+      <div class="qblock">
+        <h3>Session 1: 추천&nbsp;질문</h3>
+        <div class="goal">목표: 멘티의 배경, 현재 상황을 이해하고 멘토링의 방향을 함께 정렬하기</div>
+        <ul class="qlist">
+          <li><span class="qnum">Q1</span><span class="qtext">지금까지의 커리어 여정을 간단히 소개해주실 수 있을까요?</span></li>
+          <li><span class="qnum">Q2</span><span class="qtext">미국/캐나다 취업을 준비하면서 가장 걱정되거나 막막한 부분은 무엇인가요?</span></li>
+          <li><span class="qnum">Q3</span><span class="qtext">3개월 후 이 멘토링이 끝났을 때, 어떤 상태라면 "성공적이었다"고 느끼실 것 같나요?</span></li>
+          <li><span class="qnum">Q4</span><span class="qtext">현재 준비된 자료(이력서, 포트폴리오, 영어, 면접 경험 등) 중 강점과 보완이 필요한 부분은 무엇이라고 생각하시나요?</span></li>
+          <li><span class="qnum">Q5</span><span class="qtext">다음 세션 전까지 부담 없이 시도해볼 수 있는 가장 작은 액션 하나는 무엇일까요?</span></li>
+        </ul>
+      </div>
+
+      <div class="qblock">
+        <h3>Session 2: 추천&nbsp;질문</h3>
+        <div class="goal">목표: 실전 준비를 점검하고, 구체적인 개선 포인트를 찾아 피드백을 실행으로 연결하기</div>
+        <ul class="qlist">
+          <li><span class="qnum">Q1</span><span class="qtext">이력서나 포트폴리오에서 가장 자신 있는 프로젝트는 무엇인가요? 그리고 그 이유는 무엇인가요?</span></li>
+          <li><span class="qnum">Q2</span><span class="qtext">지원하고 싶은 회사나 직무의 JD를 함께 보면서, 보완이 필요한 경험이나 키워드는 무엇인지 이야기해볼까요?</span></li>
+          <li><span class="qnum">Q3</span><span class="qtext">본인의 강점 3가지를 1분 안에 짧게 소개한다면 어떻게 말씀하시겠어요?</span></li>
+          <li><span class="qnum">Q4</span><span class="qtext">최근 면접에서 받았던 질문 중 특히 답하기 어려웠던 질문이 있었나요? 왜 어려웠는지도 함께 이야기해볼까요?</span></li>
+          <li><span class="qnum">Q5</span><span class="qtext">오늘 나온 피드백 중 가장 먼저 바로 적용해볼 수 있는 한 가지는 무엇인가요?</span></li>
+        </ul>
+      </div>
+
+      <div class="qblock">
+        <h3>Session 3: 추천&nbsp;질문</h3>
+        <div class="goal">목표: 지금까지의 진행을 돌아보고, 멘토링 종료 이후에도 멘티가 스스로 나아갈 수 있도록 돕기</div>
+        <ul class="qlist">
+          <li><span class="qnum">Q1</span><span class="qtext">지난 세션 이후 실행해본 것 중 가장 효과가 있었던 것은 무엇이었나요?</span></li>
+          <li><span class="qnum">Q2</span><span class="qtext">예상과 달랐거나, 실제로 해보면서 막혔던 부분은 어디였나요?</span></li>
+          <li><span class="qnum">Q3</span><span class="qtext">앞으로 3개월 동안 스스로의 성장을 점검한다면, 어떤 지표나 기준을 보면 좋을까요?</span></li>
+          <li><span class="qnum">Q4</span><span class="qtext">제가 추가로 연결해드리거나 추천해드릴 수 있는 사람, 커뮤니티, 혹은 리소스가 있다면 어떤 분야가 가장 도움이 될까요?</span></li>
+          <li><span class="qnum">Q5</span><span class="qtext">멘토링이 끝난 뒤에도 계속 가져가고 싶은 루틴이나 습관이 있다면 무엇인가요?</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">03</span>건설적 피드백 전달법</h2>
+      <p class="lede">피드백의 목적은 지적이 아니라 성장입니다. 구조를 갖춰 전달하면 멘티의 성장에 더 큰 도움이 될 수 있습니다.</p>
+      <ul class="fsteps">
+        <li><div class="fnum">01</div><div><h4>SBI 프레임워크</h4><p>피드백은 Situation(상황) → Behavior(행동) → Impact(영향) 순서로 전달해 주세요. 예를 들어, "이런 상황에서, 이런 행동을 하면, 그 결과 이런 영향이 있을 수 있습니다"처럼 구체적으로 말하는 것이 좋습니다.</p></div></li>
+        <li><div class="fnum">02</div><div><h4>질문으로 먼저 열기</h4><p>"제가 한 가지 피드백 드려도 될까요?"라고 먼저 물어보세요. 짧은 한마디지만, 멘티가 훨씬 더 열린 자세로 피드백을 받아들이게 됩니다.</p></div></li>
+        <li><div class="fnum">03</div><div><h4>사람보다 행동에 집중하기</h4><p>피드백은 사람 자체가 아니라, 바꿀 수 있는 행동에 초점을 맞춰야 합니다. "당신은 준비가 부족해요"보다는 "이 답변은 STAR 구조로 다시 정리하면 훨씬 더 강해질 것 같아요"라고 말해보세요.</p></div></li>
+        <li><div class="fnum">04</div><div><h4>강점도 구체적으로 짚기</h4><p>보완할 점만큼이나, 잘한 점도 구체적으로 짚어주는 것이 중요합니다. 다만 형식적으로 칭찬을 덧붙이는 방식보다는, 실제로 좋았던 부분을 진정성 있게 말해 주세요.</p></div></li>
+        <li><div class="fnum">05</div><div><h4>실행 가능한 한 걸음으로 마무리하기</h4><p>좋은 피드백은 방향 제시에서 끝나지 않습니다. 항상 "다음 세션 전까지 해볼 수 있는 한 가지"로 연결해 주면, 멘티가 실제 행동으로 옮기기 훨씬 쉬워집니다.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">04</span>반드시 피해야 할 것 (Red Flags)</h2>
+      <div class="alert-strip">
+        <div class="mark">!</div>
+        <p>아래 영역은 법적·윤리적 문제로 이어질 수 있어 멘토링 범위 밖입니다. 해당 주제가 나오면 정중히 전문가를 안내해&nbsp;주세요.</p>
+      </div>
+      <div class="grid-3">
+        <div class="rfcard"><div class="head">비자 · 이민&nbsp;상담</div><div class="body">H-1B, OPT, 영주권 절차 등과 관련된 법률 자문은 이민 전문 변호사의 영역입니다. 개인 경험을 나누는 것은 가능하지만, 구체적인 절차나 판단에 대해 단정적으로 조언하는 것은 지양해 주세요.</div></div>
+        <div class="rfcard"><div class="head">금전적 대가 · 사적&nbsp;거래</div><div class="body">플랫폼 외부에서의 금전 요구 또는 제공, 선물, 컨설팅 계약 등 사적인 거래는 허용되지 않습니다. 추천서나 기타 도움을 대가로 요구하는 행위 역시 포함됩니다.</div></div>
+        <div class="rfcard"><div class="head">채용 보장 · 내부자 추천&nbsp;거래</div><div class="body">취업이나 합격을 보장하는 표현은 사용하지 말아주세요. 레퍼럴은 멘토가 충분히 신뢰하고 진심으로 추천할 수 있을 때에만 이루어져야 합니다.</div></div>
+        <div class="rfcard"><div class="head">개인 정보 · 회사&nbsp;기밀</div><div class="body">현 직장의 내부 정보, 다른 멘티의 개인적인 이야기, 비공개 채용 정보 등은 공유하지 않도록 유의해 주세요. 서로의 신뢰와 안전을 지키기 위한 기본 원칙입니다.</div></div>
+        <div class="rfcard"><div class="head">부적절한 관계 · 경계&nbsp;침범</div><div class="body">플랫폼 외부의 사적 만남 요청, 불편함을 줄 수 있는 표현, 공격적인 언행은 허용되지 않습니다. 이와 같은 상황이 발생할 경우, 즉시 운영진에 알려 주세요.</div></div>
+        <div class="rfcard"><div class="head">의료 · 정신건강 · 법률&nbsp;자문</div><div class="body">멘토는 상담사, 의사, 변호사를 대신할 수 없습니다. 관련 이슈가 확인될 경우에는 무리하게 조언하기보다, 적절한 전문가나 공식 리소스를 안내해 주세요.</div></div>
+      </div>
+
+      <h3 style="color: var(--navy); margin: 32px 0 6px; font-size: 18px;">이렇게&nbsp;말해보세요</h3>
+      <p class="lede" style="margin-bottom: 10px;">경계를 지키면서도 따뜻하게. 상황별 응답&nbsp;예시입니다.</p>
+      <div class="scripts">
+        <div class="script"><div class="label">비자 /&nbsp;이민</div><div class="quote">"저도 겪어봤지만, 정확한 답은 이민 변호사와 상담하시는 게&nbsp;안전해요."</div></div>
+        <div class="script"><div class="label">금전 /&nbsp;선물</div><div class="quote">"감사한 마음은 리뷰로 남겨 주시면&nbsp;충분해요."</div></div>
+        <div class="script"><div class="label">채용&nbsp;보장</div><div class="quote">"제가 직접 보고 평가할 수 있는 부분만 추천드릴 수&nbsp;있어요."</div></div>
+        <div class="script"><div class="label">기밀&nbsp;정보</div><div class="quote">"그 부분은 공유가 어렵지만, 공개된 자료로&nbsp;안내드릴게요."</div></div>
+        <div class="script"><div class="label">경계&nbsp;침범</div><div class="quote">멘토링은 전문적인 관계임을 분명히 유지해 주시고, 필요시 운영진에 신고해&nbsp;주세요.</div></div>
+        <div class="script"><div class="label">의료 /&nbsp;법률</div><div class="quote">"저보다 전문가와 이야기 나누시는 게 도움이 될 것&nbsp;같아요."</div></div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <h2>함께 만드는&nbsp;멘토링</h2>
+      <p>멘티의 작은 한 걸음을 응원해 주세요. 여러분의 시간이 누군가의 커리어를&nbsp;바꿉니다.</p>
+      <p>문의 | Pknic 오픈카톡방으로 편하게&nbsp;연락주세요.</p>
+      <div class="badge">💎 CONNECT WITH PROFESSIONALS FROM 🇺🇸 US AND 🇨🇦 CANADA</div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= MENTEE · EN ================= -->
+<div data-view="mentee-en">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="kicker">For Mentees</div>
+      <h1 class="hero-title">Mentee Guideline</h1>
+      <p class="hero-sub">How to make the most of your three sessions.</p>
+      <div class="hero-bar"></div>
+    </div>
+  </div>
+  <main>
+    <section class="card">
+      <h2><span class="num">01</span>Getting Started: Show Up Ready</h2>
+      <p class="lede">Your mentor is giving you their time. The best way to honor it is to come prepared and be honest about where you are.</p>
+      <div class="grid-2">
+        <div class="fcard"><h3>Introduce Yourself Honestly</h3><p>Share your background, current situation, and what you're unsure about. Vulnerability makes the sessions&nbsp;useful.</p></div>
+        <div class="fcard"><h3>Define Success for Yourself</h3><p>Before session 1, write down what "success" looks like after 3 sessions. Share it with your mentor.</p></div>
+        <div class="fcard"><h3>Own the Agenda</h3><p>You set the topics. Come with 1-2 specific questions each time, not a vague "give me&nbsp;advice."</p></div>
+        <div class="fcard"><h3>Use the Language You're Comfortable In</h3><p>Korean, English, or a mix. Don't let language slow down the real&nbsp;conversation.</p></div>
+      </div>
+
+      <div class="trust-wrap" style="margin-top: 30px;">
+        <div class="trust-pull">
+          <div class="tag">For Successful Mentorship</div>
+          <div class="q">Mentors open door, and you walk through&nbsp;them.</div>
+        </div>
+        <ul class="trust-list">
+          <li><span class="bullet">1</span><span><b>Own your growth</b>: A mentor provides the tools. Taking responsibility for your development is your 50% of the&nbsp;partnership.</span></li>
+          <li><span class="bullet">2</span><span><b>Come prepared</b>: Bring specific questions, take notes, participate actively. Engaged mentees get deeper&nbsp;sessions.</span></li>
+          <li><span class="bullet">3</span><span><b>Do the homework</b>: Growth compounds between sessions, not during them. Show up with what you&nbsp;tried.</span></li>
+          <li><span class="bullet">4</span><span><b>Stay coachable</b>: Be flexible, not defensive. Coachability is a skill that separates good mentees from&nbsp;great.</span></li>
+          <li><span class="bullet">5</span><span><b>Honor their time</b>: Your mentor is a volunteer. Be on time, stay focused, and show&nbsp;gratitude.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">02</span>Three Sessions: How to Prepare</h2>
+      <p class="lede">Bring specific artifacts and specific questions. Specifics produce specific advice.</p>
+      <div class="grid-3">
+        <div class="session-head"><div class="bar"><span class="tag">SESSION 1</span>Intro · Intake</div><div class="body">Bring: your résumé/portfolio, your goals for the next 3 months, and the 1 thing you're most stuck&nbsp;on.</div></div>
+        <div class="session-head"><div class="bar"><span class="tag">SESSION 2</span>Mock Interview · Portfolio</div><div class="body">Bring: 1-2 target job descriptions, a polished portfolio link, and the interview question you fear&nbsp;most.</div></div>
+        <div class="session-head"><div class="bar"><span class="tag">SESSION 3</span>Progress Review · Next Steps</div><div class="body">Bring: what worked, what didn't, and the question "what should I be doing 3 months from now?"</div></div>
+      </div>
+
+      <div class="qblock">
+        <h3>Questions to Ask Your Mentor</h3>
+        <div class="goal">Tip. Better questions lead to better answers.</div>
+        <ul class="qlist">
+          <li><span class="qnum">Q1</span><span class="qtext">What is one practical piece of advice I should know at my current stage?</span></li>
+          <li><span class="qnum">Q2</span><span class="qtext">What is the first thing you would improve in my resume or portfolio?</span></li>
+          <li><span class="qnum">Q3</span><span class="qtext">In your organization, what does a strong candidate for [target role] usually look like?</span></li>
+          <li><span class="qnum">Q4</span><span class="qtext">What should I be especially careful about when preparing for jobs in the U.S. or Canada?</span></li>
+          <li><span class="qnum">Q5</span><span class="qtext">What are some common mistakes people make when preparing for jobs abroad?</span></li>
+          <li><span class="qnum">Q6</span><span class="qtext">If you only had 30 minutes a day for job preparation, where would you focus first?</span></li>
+          <li><span class="qnum">Q7</span><span class="qtext">What are the signs that I am ready to start applying, and what are the signs that I may need more preparation?</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">03</span>How to Receive Feedback</h2>
+      <p class="lede">Feedback only works if you hear it. Receiving well is a skill you can practice.</p>
+      <ul class="fsteps">
+        <li><div class="fnum">01</div><div><h4>Listen Fully Before Responding</h4><p>Resist the urge to explain or defend. Let the feedback land first.</p></div></li>
+        <li><div class="fnum">02</div><div><h4>Ask "Can You Say More?"</h4><p>Specifics help. "Could you give me an example?" unlocks the real&nbsp;insight.</p></div></li>
+        <li><div class="fnum">03</div><div><h4>Separate Signal from Style</h4><p>Even blunt feedback usually contains a real signal. Extract the signal; drop the rest.</p></div></li>
+        <li><div class="fnum">04</div><div><h4>Decide, Don't Debate</h4><p>You don't have to agree with every piece of feedback, but decide what you'll try.</p></div></li>
+        <li><div class="fnum">05</div><div><h4>Close the Loop</h4><p>Next session, tell your mentor what you tried and what happened. That's how trust deepens.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">04</span>Red Flags: Things to Avoid Asking</h2>
+      <div class="alert-strip">
+        <div class="mark">!</div>
+        <p>Asking for these will put your mentor in a tough spot. They're outside the scope of mentoring and often carry legal&nbsp;risk.</p>
+      </div>
+      <div class="grid-3">
+        <div class="rfcard"><div class="head">Visa / Immigration Advice</div><div class="body">Don't ask your mentor to advise on H-1B, OPT, or green card strategy. Ask an immigration attorney. Many offer free 15-min&nbsp;consults.</div></div>
+        <div class="rfcard"><div class="head">Money · Gifts · Side Deals</div><div class="body">Don't offer payment, gifts, or paid consulting outside the platform. The platform fee already compensates your mentor.</div></div>
+        <div class="rfcard"><div class="head">"Please Refer Me"</div><div class="body">Don't pressure your mentor for a referral. They'll offer it when they feel confident. Forcing it damages the&nbsp;relationship.</div></div>
+        <div class="rfcard"><div class="head">Their Employer's Secrets</div><div class="body">Don't ask about salary bands, internal politics, or unreleased products. Public info only.</div></div>
+        <div class="rfcard"><div class="head">Off-Platform Contact</div><div class="body">Keep communication on the platform. Don't ask for personal phone, social media, or in-person meetings outside&nbsp;sessions.</div></div>
+        <div class="rfcard"><div class="head">Therapy / Legal / Medical</div><div class="body">If you're struggling with mental health, immigration law, or medical issues, please see a qualified professional, not a&nbsp;mentor.</div></div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <h2>You Drive the Growth</h2>
+      <p>A great mentor helps you think clearer. The follow-through is&nbsp;yours.</p>
+      <p>Questions? Reach us in the Pknic Open KakaoTalk room.</p>
+      <div class="badge">💎 CONNECT WITH PROFESSIONALS FROM 🇺🇸 US AND 🇨🇦 CANADA</div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= MENTEE · KO ================= -->
+<div data-view="mentee-ko">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="kicker">멘티용</div>
+      <h1 class="hero-title">멘티&nbsp;가이드라인</h1>
+      <p class="hero-sub">3번의 세션을 최대한 활용하는&nbsp;법.</p>
+      <div class="hero-bar"></div>
+    </div>
+  </div>
+  <main>
+    <section class="card">
+      <h2><span class="num">01</span>멘토링의 시작: 준비된 자세</h2>
+      <p class="lede">멘토는 자신의 시간과 경험이 조금이라도 멘티의 성장에 도움이 될 수 있도록 노력하고 있습니다. 멘티도 준비된 마음으로 솔직하게 참여할 때, 그 시간은 훨씬 더 의미 있어집니다.</p>
+      <div class="grid-2">
+        <div class="fcard"><h3>솔직하게 소개하기</h3><p>나의 배경, 현재 상황, 그리고 가장 막막하게 느껴지는 부분을 있는 그대로 나눠주세요. 멘토가 멘티를 제대로 이해할수록, 대화도 더 깊고 실질적으로 이어질 수 있습니다.</p></div>
+        <div class="fcard"><h3>“성공”의 기준 정하기</h3><p>첫 세션 전에, 세 번의 세션이 끝났을 때 어떤 상태에 가까워져 있으면 좋을지 스스로 생각해보세요. 그 기준을 멘토와 나누면, 대화의 방향이 훨씬 또렷해집니다.</p></div>
+        <div class="fcard"><h3>아젠다를 주도하기</h3><p>멘토링의 주제는 멘티가 이끌어갈 때 더 효과적입니다. 효과적인 멘토링을 위하여 구체적인 질문 한두 가지를 준비해오세요.</p></div>
+        <div class="fcard"><h3>편한 언어로 대화하기</h3><p>한국어, 영어, 혹은 두 언어를 섞어서 이야기해도 괜찮습니다.</p></div>
+      </div>
+
+      <div class="trust-wrap" style="margin-top: 30px;">
+        <div class="trust-pull">
+          <div class="tag">성공적인 멘토링 방법</div>
+          <div class="q">멘토링의 완성은 조언이 아니라&nbsp;실행입니다.</div>
+        </div>
+        <ul class="trust-list">
+          <li><span class="bullet">1</span><span><b>내 성장은 내 몫</b>: 멘토는 방향과 도구를 제시해줄 수 있지만, 실제로 실행하고 변화하는 사람은 결국 멘티 자신입니다.</span></li>
+          <li><span class="bullet">2</span><span><b>준비해서 오기</b>: 구체적인 질문을 준비하고, 중요한 포인트는 메모하고, 대화에 적극적으로 참여해보세요. 멘티가 적극적일 수록, 멘토링도 더 깊어집니다.</span></li>
+          <li><span class="bullet">3</span><span><b>세션 사이에서 성장하기</b>: 성장은 세션 중에만 일어나는 것이 아니라, 세션과 세션 사이에서 쌓입니다. 무엇을 시도했는지, 무엇이 잘 되었고 잘 되지 않았는지를 가지고 다음 세션에 와 주세요.</span></li>
+          <li><span class="bullet">4</span><span><b>열린 자세 유지하기</b>: 피드백 앞에서 방어적이기보다, 한 번 더 열린 마음으로 들어보세요. 유연하게 받아들이는 태도 역시 연습을 통해 길러지는 능력입니다.</span></li>
+          <li><span class="bullet">5</span><span><b>멘토의 시간 존중하기</b>: 멘토는 자신의 시간을 내어주는 사람입니다. 약속 시간을 지키고, 세션에 성실하게 참여하고, 감사의 마음을 전하는 태도는 멘토링의 기본입니다.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">02</span>세 번의 세션, 어떻게 준비할까</h2>
+      <p class="lede">구체적인 자료와 질문을 준비해주세요. 세션 주제는 멘티 자유로 결정해주시면 됩니다.</p>
+      <div class="grid-3">
+        <div class="session-head"><div class="bar"><span class="tag">SESSION 1</span>서로 알아가기</div><div class="body">준비물: 이력서 또는 포트폴리오, 3개월 목표, 지금 가장 막막한 한 가지</div></div>
+        <div class="session-head"><div class="bar"><span class="tag">SESSION 2</span>모의면접 · 포트폴리오 점검</div><div class="body">준비물: 지원하고 싶은 JD 1~2개, 최신 포트폴리오 링크, 가장 두려운 면접 질문</div></div>
+        <div class="session-head"><div class="bar"><span class="tag">SESSION 3</span>진행 점검 · 다음 스텝</div><div class="body">준비물: 해봤을 때 효과가 있었던 것과 없었던 것, 그리고 "앞으로 3개월 동안 무엇을 해야 할까요?"라는 질문</div></div>
+      </div>
+
+      <div class="qblock">
+        <h3>멘토에게 이렇게&nbsp;질문해보세요</h3>
+        <div class="goal">Tip. 좋은 질문은 더 좋은 답을 만듭니다.</div>
+        <ul class="qlist">
+          <li><span class="qnum">Q1</span><span class="qtext">제가 지금 단계에서 꼭 알아야 할 현실적인 조언이 있다면 무엇인가요?</span></li>
+          <li><span class="qnum">Q2</span><span class="qtext">제 이력서/포트폴리오에서 가장 먼저 손봐야 할 부분은 어디인가요?</span></li>
+          <li><span class="qnum">Q3</span><span class="qtext">멘토님 조직에서 [목표 직무] 에 강한 후보자는 어떤 모습인가요?</span></li>
+          <li><span class="qnum">Q4</span><span class="qtext">미국/캐나다 취업 준비에서 특히 조심해야 할 점은 무엇인가요?</span></li>
+          <li><span class="qnum">Q5</span><span class="qtext">해외 취업을 준비할 때 흔히 하는 실수는 무엇인가요?</span></li>
+          <li><span class="qnum">Q6</span><span class="qtext">하루 30분만 쓸 수 있다면, 어디에 가장 먼저 집중하시겠어요?</span></li>
+          <li><span class="qnum">Q7</span><span class="qtext">지금 지원을 시작해도 되는지 판단하는 기준은 무엇인가요?</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">03</span>피드백을 잘 받는 법</h2>
+      <p class="lede">멘토의 피드백은 여러분을 평가하기 위한 것이 아니라, 더 성장할 수 있도록 돕기 위한 것입니다. 피드백을 지적이 아니라, 앞으로 나아가기 위한 배움의 기회로 받아들여 주세요.</p>
+      <ul class="fsteps">
+        <li><div class="fnum">01</div><div><h4>“조금 더 설명해주실 수 있나요?”라고 묻기</h4><p>구체적인 예시를 요청하면, 막연한 조언이 실제 인사이트로 바뀝니다. 이 한마디가 피드백의 질을 훨씬 높여줍니다.</p></div></li>
+        <li><div class="fnum">02</div><div><h4>논쟁보다 결정하기</h4><p>모든 피드백에 동의할 필요는 없습니다. 하지만 그중 무엇을 시도해볼지는 스스로 결정해보세요. 성장은 설득에서보다 실행에서 더 많이 일어납니다.</p></div></li>
+        <li><div class="fnum">03</div><div><h4>선순환 이어가기</h4><p>다음 세션에서 "이 조언을 바탕으로 이렇게 시도해봤어요"라고 공유해보세요. 바로 그 순간부터 대화는 더 깊어지고, 멘토와의 신뢰도 자연스럽게 쌓이기 시작합니다.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">04</span>반드시 피해야 할 것 (Red Flags)</h2>
+      <div class="alert-strip">
+        <div class="mark">!</div>
+        <p>아래 질문들은 멘토를 곤란하게 만들 수 있습니다. 멘토링의 범위 밖이고, 법적 리스크가 있을 수&nbsp;있어요.</p>
+      </div>
+      <div class="grid-3">
+        <div class="rfcard"><div class="head">비자 / 이민&nbsp;상담</div><div class="body">H-1B, OPT, 영주권과 같은 비자 및 이민 관련 이슈는 멘토보다는 이민 전문 변호사와 상담하시는 것을 권장합니다. 멘토의 개인적인 경험을 공유해드릴 수는 있으나 정확한 정보가 중요한 영역인 만큼, 관련 전문가에게 문의해주시기 바랍니다.</div></div>
+        <div class="rfcard"><div class="head">금전 · 선물 · 사적&nbsp;거래</div><div class="body">플랫폼 외부에서의 결제, 선물, 개인 컨설팅 제안은 지양해주세요. 멘토는 이미 플랫폼 내 정식 구조를 통해 보상받고 있으니, 모든 소통과 거래는 플랫폼 안에서 진행해주시면 됩니다.</div></div>
+        <div class="rfcard"><div class="head">"레퍼럴&nbsp;해주세요"</div><div class="body">레퍼럴은 요청 자체보다도 신뢰와 확신이 먼저 쌓일 때 자연스럽게 이어지는 경우가 많습니다. 부담을 주기보다는, 멘토가 먼저 제안할 수 있도록 좋은 대화와 인상을 만드는 데 집중해주세요.</div></div>
+        <div class="rfcard"><div class="head">멘토 회사의&nbsp;기밀</div><div class="body">연봉 밴드, 내부 정치, 미발표 제품 등 민감하거나 비공개인 정보는 질문을 삼가주세요. 멘토가 편안하게 답변할 수 있도록, 공개된 정보나 경험 중심으로 질문해주시는 것이 좋습니다.</div></div>
+        <div class="rfcard"><div class="head">플랫폼 외부&nbsp;연락</div><div class="body">모든 소통은 플랫폼 안에서 진행하는 것을 원칙으로 합니다. 개인 연락처, SNS, 오프라인 만남 요청은 멘토에게 부담이 될 수 있어 가급적 자제해주세요.</div></div>
+        <div class="rfcard"><div class="head">의료 · 법률 · 심리&nbsp;상담</div><div class="body">의료, 법률, 정신 건강과 관련된 주제는 멘토의 역할을 넘어서는 전문 영역입니다. 이러한 이슈는 반드시 관련 전문가와 상담해주시길 권장드립니다.</div></div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <h2>성장의 주체는&nbsp;나</h2>
+      <p>좋은 멘토는 생각을 정리하는 데 도움을 줍니다. 결국 움직이는 건 나&nbsp;자신입니다.</p>
+      <p>문의 | Pknic 오픈카톡방으로 편하게&nbsp;연락주세요.</p>
+      <div class="badge">💎 CONNECT WITH PROFESSIONALS FROM 🇺🇸 US AND 🇨🇦 CANADA</div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  const state = { role: 'mentor', lang: 'en' };
+
+  function apply() {
+    const key = state.role + '-' + state.lang;
+    document.querySelectorAll('[data-view]').forEach(el => {
+      el.classList.toggle('active', el.getAttribute('data-view') === key);
+    });
+    document.documentElement.lang = state.lang;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('[data-role]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.role = btn.getAttribute('data-role');
+      document.querySelectorAll('[data-role]').forEach(b => b.classList.toggle('active', b === btn));
+      apply();
+    });
+  });
+  document.querySelectorAll('[data-lang]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.lang = btn.getAttribute('data-lang');
+      document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('active', b === btn));
+      apply();
+    });
+  });
+})();
+</script>
+</body>
+</html>
