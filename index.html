@@ -152,7 +152,10 @@
   html:lang(ko) .script .label,
   html:lang(ko) .script .quote,
   html:lang(ko) .closing h2,
-  html:lang(ko) .closing p {
+  html:lang(ko) .closing p,
+  html:lang(ko) .accordion-btn .acc-title,
+  html:lang(ko) .accordion-body p,
+  html:lang(ko) .accordion-body ul li {
     word-break: keep-all;
     line-break: strict;
   }
@@ -302,6 +305,58 @@
   .closing p { color: var(--ice); margin: 0 0 10px; }
   .closing .badge { color: var(--gold); letter-spacing: 2px; font-size: 12px; font-weight: 700; margin-top: 20px; }
 
+  /* accordion */
+  .accordion { margin-top: 28px; border-radius: 10px; overflow: hidden; border: 1.5px solid var(--ice); }
+  .accordion-btn {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    background: var(--ice-light); border: 0; padding: 16px 20px; cursor: pointer;
+    text-align: left; gap: 12px; transition: background 0.15s ease;
+  }
+  .accordion-btn:hover { background: #dce9fd; }
+  .accordion-btn .acc-title {
+    font-size: 15px; font-weight: 700; color: var(--navy); line-height: 1.4;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .acc-subtitle {
+    font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.3px; text-transform: none;
+  }
+  .accordion-btn .acc-icon {
+    flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--navy); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; transition: transform 0.25s ease;
+  }
+  .accordion-btn[aria-expanded="true"] .acc-icon { transform: rotate(45deg); }
+  .accordion-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    background: var(--white);
+    padding: 0 20px;
+  }
+  .accordion-body.open {
+    max-height: 600px;
+    padding: 20px 20px 24px;
+  }
+  .accordion-body p { margin: 0 0 16px; font-size: 14px; line-height: 1.7; color: var(--text); }
+  .acc-list-label {
+    font-size: 13px; font-weight: 700; letter-spacing: 0.5px; margin: 14px 0 8px;
+    text-transform: uppercase;
+  }
+  .acc-list-label.do { color: var(--coral); }
+  .acc-list-label.dont { color: #22863a; }
+  .accordion-body ul {
+    list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .accordion-body ul li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 14px; color: var(--text); line-height: 1.6;
+  }
+  .acc-dot {
+    flex: 0 0 auto; margin-top: 5px; width: 8px; height: 8px; border-radius: 50%;
+  }
+  .acc-dot.red { background: var(--coral); }
+  .acc-dot.green { background: #2ea44f; }
+
   /* view toggling */
   [data-view] { display: none; }
   [data-view].active { display: block; }
@@ -358,6 +413,27 @@
           <li><span class="bullet">S</span><span><b>Success</b>: Signal belief in their ability. Positive expectation is a real predictor of&nbsp;outcome.</span></li>
           <li><span class="bullet">T</span><span><b>Talk</b>: Open a two-way dialogue, not one-way advice. Honor the clock. It's the first test of&nbsp;trust.</span></li>
         </ul>
+      </div>
+
+      <div class="accordion">
+        <button class="accordion-btn" aria-expanded="false" aria-controls="acc-cancel-en" onclick="toggleAccordion(this)">
+          <span class="acc-title">For High Quality Mentoring Session<span class="acc-subtitle">When to Cancel a Mentoring Session Request</span></span>
+          <span class="acc-icon">+</span>
+        </button>
+        <div class="accordion-body" id="acc-cancel-en" role="region">
+          <p>As a mentor, you have the opportunity to review your mentee's questions before a session begins. If you find that the questions fall outside your area of expertise and you are not able to provide meaningful or accurate guidance, you may cancel the session request. This option ensures every session is a quality experience for both mentor and the mentee. If you need to cancel the session due to schedule conflict, please communicate with the mentee in advance to reschedule the next session.</p>
+          <div class="acc-list-label do">When to cancel</div>
+          <ul>
+            <li><span class="acc-dot red"></span><span>The mentee's questions are outside your experience</span></li>
+            <li><span class="acc-dot red"></span><span>You cannot provide accurate, relevant, or helpful answers to the questions as asked</span></li>
+            <li><span class="acc-dot red"></span><span>Accepting the session would risk misleading the mentee</span></li>
+          </ul>
+          <div class="acc-list-label dont">When NOT to cancel</div>
+          <ul>
+            <li><span class="acc-dot green"></span><span>The questions feel difficult but are within your general domain</span></li>
+            <li><span class="acc-dot green"></span><span>You can partially answer and guide the mentee to the right resources</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -489,6 +565,27 @@
           <li><span class="bullet">T</span><span><b>Talk</b>: 멘토링은 일방적인 조언이 아니라, 솔직한 양방향 대화여야 합니다. 그리고 약속한 시간을 지키는 작은 태도부터 신뢰는 시작됩니다.</span></li>
         </ul>
       </div>
+
+      <div class="accordion">
+        <button class="accordion-btn" aria-expanded="false" aria-controls="acc-cancel-ko" onclick="toggleAccordion(this)">
+          <span class="acc-title">의미있는 멘토링 세션을 위한 가이드<span class="acc-subtitle">멘토링 세션 요청을 취소해야 할 때</span></span>
+          <span class="acc-icon">+</span>
+        </button>
+        <div class="accordion-body" id="acc-cancel-ko" role="region">
+          <p>멘토는 멘티가 멘토링 세션 신청 시에 남긴 질문을 미리 확인할 수 있습니다. 만약 질문이 자신의 전문 분야 및 경험을 벗어나 의미있고 정확한 안내가 어렵다고 판단된다면, 세션 요청을 취소할 수 있습니다. 이는 멘토와 멘티에게 모두 의미있는 멘토링 경험을 제공하기 위해 마련되었습니다. 개인 스케줄로 인하여 세션 취소가 필요할 경우는 멘티와 메시지로 사전에 소통하여 스케줄을 재조정해주시기 바랍니다.</p>
+          <div class="acc-list-label do">이럴 때 세션 요청을 취소해주셔도 됩니다.</div>
+          <ul>
+            <li><span class="acc-dot red"></span><span>멘티의 질문이 멘토의 경험 밖의 영역에 해당할 때</span></li>
+            <li><span class="acc-dot red"></span><span>질문에 정확하고, 관련성 있고, 도움이 되는 답변을 제공할 수 없을 때</span></li>
+            <li><span class="acc-dot red"></span><span>세션을 수락하면 멘티에게 잘못된 방향을 제시할 위험이 있을 때</span></li>
+          </ul>
+          <div class="acc-list-label dont">이럴 때 그대로 진행해주셔도 됩니다.</div>
+          <ul>
+            <li><span class="acc-dot green"></span><span>질문이 어렵게 느껴지더라도 자신의 전반적인 분야 안에 있을 때</span></li>
+            <li><span class="acc-dot green"></span><span>일부 답변을 제공하면서 멘티를 적절한 리소스로 안내할 수 있을 때</span></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section class="card">
@@ -619,6 +716,16 @@
           <li><span class="bullet">5</span><span><b>Honor their time</b>: Your mentor is a volunteer. Be on time, stay focused, and show&nbsp;gratitude.</span></li>
         </ul>
       </div>
+
+      <div class="accordion">
+        <button class="accordion-btn" aria-expanded="false" aria-controls="acc-cancel-mentee-en" onclick="toggleAccordion(this)">
+          <span class="acc-title">For High Quality Mentoring Session<span class="acc-subtitle">When your mentoring session request gets canceled</span></span>
+          <span class="acc-icon">+</span>
+        </button>
+        <div class="accordion-body" id="acc-cancel-mentee-en" role="region">
+          <p>After you have requested the mentoring session with questions, the mentor reviews them and may cancel the request when they are not confident in giving you the best answer. Don't worry. This option ensures every session is a quality experience for both mentor and mentee. If you can't find the right mentor, please reach out to PKNIC! We can match the perfect fit for you.</p>
+        </div>
+      </div>
     </section>
 
     <section class="card">
@@ -716,6 +823,16 @@
           <li><span class="bullet">5</span><span><b>멘토의 시간 존중하기</b>: 멘토는 자신의 시간을 내어주는 사람입니다. 약속 시간을 지키고, 세션에 성실하게 참여하고, 감사의 마음을 전하는 태도는 멘토링의 기본입니다.</span></li>
         </ul>
       </div>
+
+      <div class="accordion">
+        <button class="accordion-btn" aria-expanded="false" aria-controls="acc-cancel-mentee-ko" onclick="toggleAccordion(this)">
+          <span class="acc-title">의미있는 멘토링 세션을 위한 가이드<span class="acc-subtitle">멘토링 세션 요청이 취소되었을 때</span></span>
+          <span class="acc-icon">+</span>
+        </button>
+        <div class="accordion-body" id="acc-cancel-mentee-ko" role="region">
+          <p>멘티가 멘토링 세션 요청을 하면, 멘토는 멘티가 남긴 질문을 확인하고 정확한 답변이 어렵다고 판단되면 세션 취소를 할 수 있습니다. 걱정하지 마세요. 이는 멘토와 멘티에게 모두 의미있는 멘토링 경험을 제공하기 위해 마련되었습니다. 만약 딱 맞는 멘토를 찾기 어렵다면, PKNIC에게 문의해주세요! 멘티에게 가장 도움이 될 수 있는 멘토를 매칭해드리겠습니다.</p>
+        </div>
+      </div>
     </section>
 
     <section class="card">
@@ -778,30 +895,44 @@
 </div>
 
 <script>
+  function toggleAccordion(btn) {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!expanded));
+    const bodyId = btn.getAttribute('aria-controls');
+    const body = document.getElementById(bodyId);
+    body.classList.toggle('open', !expanded);
+  }
+
 (function () {
   const state = { role: 'mentor', lang: 'en' };
 
-  function apply() {
+  function apply(resetScroll) {
     const key = state.role + '-' + state.lang;
     document.querySelectorAll('[data-view]').forEach(el => {
       el.classList.toggle('active', el.getAttribute('data-view') === key);
     });
     document.documentElement.lang = state.lang;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (resetScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   document.querySelectorAll('[data-role]').forEach(btn => {
     btn.addEventListener('click', () => {
       state.role = btn.getAttribute('data-role');
       document.querySelectorAll('[data-role]').forEach(b => b.classList.toggle('active', b === btn));
-      apply();
+      apply(true);
     });
   });
   document.querySelectorAll('[data-lang]').forEach(btn => {
     btn.addEventListener('click', () => {
+      const scrollY = window.scrollY;
       state.lang = btn.getAttribute('data-lang');
       document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('active', b === btn));
-      apply();
+      apply(false);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: scrollY, behavior: 'instant' });
+        });
+      });
     });
   });
 })();
